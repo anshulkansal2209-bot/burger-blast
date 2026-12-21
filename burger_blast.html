@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BURGER BLAST — Taste the Blast</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;600;700;800&display=swap');
+:root{--ink:#11100f;--panel:#1b1917;--yellow:#ffc107;--red:#e63946;--cream:#fff3d0;--muted:#b9b1a4}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:#fff;font-family:'DM Sans',sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+h1,h2,h3,.logo,.price{font-family:'Anton',sans-serif;letter-spacing:1px}
+section{padding:100px 7%;position:relative}
+.nav{height:78px;position:sticky;top:0;z-index:20;background:#11100fe8;backdrop-filter:blur(14px);display:flex;align-items:center;justify-content:space-between;padding:0 7%;border-bottom:1px solid #ffffff13}
+.logo{font-size:27px;color:var(--yellow);display:flex;align-items:center;gap:8px;transition:.6s}
+.logo:hover{transform:rotate(-8deg) scale(1.12);text-shadow:0 0 20px #ffc10788}
+.logo span{color:var(--red)}
+.navlinks{display:flex;gap:30px;font-weight:800;font-size:12px;letter-spacing:1px}
+.navlinks a{position:relative;padding:10px 0}
+.navlinks a:after{content:"";position:absolute;left:0;bottom:3px;width:0;height:3px;background:var(--yellow);transition:.5s}
+.navlinks a:hover:after{width:100%}
+.cart{background:var(--yellow);color:#111;border:0;border-radius:30px;padding:12px 18px;font-weight:900;transition:.5s}
+.cart:hover{transform:scale(1.12) rotate(-4deg);box-shadow:0 0 24px #ffc10788}
+.cart b{background:var(--red);color:white;border-radius:50%;padding:3px 8px;margin-left:5px}
+.hero{min-height:690px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:30px;padding-top:65px;overflow:hidden}
+.eyebrow{color:var(--yellow);font-size:12px;font-weight:900;letter-spacing:4px;margin-bottom:18px}
+.hero h1{font-size:clamp(65px,9vw,130px);line-height:.86;text-transform:uppercase;max-width:650px}
+.hero h1 span{color:var(--yellow);display:block;text-shadow:5px 5px 0 #e6394633}
+.hero-copy{color:var(--muted);line-height:1.8;max-width:440px;margin:25px 0 30px}
+.btn{display:inline-block;border:0;background:var(--red);color:white;padding:17px 27px;border-radius:5px;font-weight:900;text-transform:uppercase;letter-spacing:1px;box-shadow:5px 5px 0 var(--yellow);transition:.6s;animation:pulse 1.8s infinite}
+.btn:hover{transform:translateY(-8px) rotate(-3deg) scale(1.08);box-shadow:10px 12px 0 var(--yellow)}
+.hero-art{height:500px;display:grid;place-items:center;position:relative}
+.burger-stack{width:340px;height:360px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;cursor:pointer;animation:bob 3s ease-in-out infinite;z-index:2}
+.layer{position:relative;display:block;transition:transform .8s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 9px 5px #0008)}
+.bun-top{width:260px;height:105px;background:linear-gradient(#ffcf70,#d87924);border-radius:145px 145px 35px 35px;border-bottom:12px solid #b75b1c;z-index:6}
+.bun-top:after{content:"";position:absolute;inset:20px 35px;background:radial-gradient(ellipse,#fff0b8 0 3px,transparent 4px);background-size:38px 25px;transform:rotate(-8deg)}
+.cheese{width:285px;height:32px;background:#ffc928;clip-path:polygon(0 0,100% 0,92% 100%,75% 70%,58% 100%,40% 65%,20% 100%,8% 65%);z-index:5}
+.patty{width:280px;height:55px;border-radius:22px;background:linear-gradient(#71351d,#3c1c12);border:7px solid #8a4925;z-index:4}
+.tomato{width:270px;height:22px;border-radius:50%;background:linear-gradient(#ff6650,#b91f26);z-index:3;border:5px solid #ff9a64}
+.lettuce{width:290px;height:30px;background:#67a83b;clip-path:polygon(0 20%,8% 0,17% 30%,25% 0,34% 28%,44% 0,54% 28%,64% 0,75% 28%,86% 0,100% 25%,95% 100%,5% 100%);z-index:2}
+.bun-bottom{width:265px;height:65px;background:linear-gradient(#efaa48,#bd641e);border-radius:15px 15px 65px 65px;border-bottom:9px solid #884117;z-index:1}
+.burger-stack.explode .bun-top{transform:translate(30px,-85px) rotate(12deg)}
+.burger-stack.explode .cheese{transform:translate(-35px,-50px) rotate(-9deg)}
+.burger-stack.explode .patty{transform:translate(35px,-12px) rotate(7deg)}
+.burger-stack.explode .tomato{transform:translate(-30px,30px) rotate(-8deg)}
+.burger-stack.explode .lettuce{transform:translate(25px,65px) rotate(8deg)}
+.burger-stack.explode .bun-bottom{transform:translate(-15px,95px) rotate(-5deg)}
+.burger-stack.explode .cheese:after{content:"";position:absolute;right:35px;top:15px;width:22px;height:60px;background:#ffc928;border-radius:0 0 20px 20px;animation:drip .8s infinite alternate}
+.ingredient-label{position:absolute;left:calc(50% + 155px);font-size:10px;font-weight:900;letter-spacing:2px;color:var(--yellow);opacity:0;transform:translateX(-20px);transition:.5s;white-space:nowrap}
+.explode .ingredient-label{opacity:1;transform:translateX(0)}
+.label1{top:55px}.label2{top:145px}.label3{top:205px}.label4{top:255px}.label5{top:310px}.label6{top:385px}
+.floaty{position:absolute;font-size:40px;animation:float 4s ease-in-out infinite}
+.f1{top:8%;left:8%}.f2{right:5%;top:15%;animation-delay:-1s}.f3{bottom:9%;left:10%;animation-delay:-2s}.f4{bottom:12%;right:8%;animation-delay:-.5s}
+.break-btn{position:absolute;bottom:0;left:50%;transform:translateX(-50%);background:transparent;color:var(--yellow);border:2px solid var(--yellow);padding:12px 20px;border-radius:30px;font-weight:900;transition:.5s;white-space:nowrap}
+.break-btn:hover{background:var(--yellow);color:#111;transform:translateX(-50%) scale(1.1) rotate(-3deg)}
+.marquee{background:var(--yellow);color:#111;overflow:hidden;white-space:nowrap;padding:18px 0;font-family:'Anton';font-size:25px;letter-spacing:3px;transform:rotate(-1deg) scale(1.02)}
+.marquee div{display:inline-block;animation:marquee 18s linear infinite}
+.section-head{text-align:center;margin-bottom:55px}
+.section-head h2{font-size:clamp(42px,6vw,76px);text-transform:uppercase}
+.section-head h2 span{color:var(--yellow)}
+.section-head p{color:var(--muted);margin-top:12px}
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.food-card{background:var(--panel);border:1px solid #ffffff12;border-radius:15px;padding:24px;position:relative;overflow:hidden;transition:.65s;transform-style:preserve-3d}
+.food-card:before{content:"";position:absolute;width:200px;height:200px;background:#ffc10713;border-radius:50%;right:-80px;top:-80px;transition:.6s}
+.food-card:hover{transform:translateY(-15px) rotate(2deg) scale(1.025);border-color:var(--yellow);box-shadow:0 20px 50px #0008}
+.food-card:hover:before{transform:scale(2.5)}
+.food-visual{height:190px;display:grid;place-items:center;font-size:115px;animation:foodFloat 3s ease-in-out infinite;transition:.6s;filter:drop-shadow(0 15px 8px #0008)}
+.food-card:hover .food-visual{transform:scale(1.2) rotate(12deg)}
+.food-card h3{font-size:26px;margin:12px 0 8px}
+.food-card p{color:var(--muted);font-size:13px;line-height:1.6;min-height:42px}
+.card-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:22px}
+.price{font-size:27px;color:var(--yellow);animation:priceBounce 2s infinite}
+.add{background:var(--red);border:0;color:white;padding:12px 15px;border-radius:5px;font-size:11px;font-weight:900;transition:.5s}
+.add:hover{transform:scale(1.1) rotate(-4deg);box-shadow:0 0 20px #e6394688}
+.about{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:70px;background:#181614}
+.about-art{height:420px;border-radius:20px;background:linear-gradient(135deg,#6d271d,#1b1917);display:grid;place-items:center;position:relative;overflow:hidden}
+.about-art:before{content:"";position:absolute;width:340px;height:340px;border:2px dashed #ffc10766;border-radius:50%;animation:spin 18s linear infinite}
+.about-art span{font-size:190px;animation:bob 3s infinite;filter:drop-shadow(0 20px 12px #0009)}
+.about h2{font-size:clamp(45px,6vw,75px);line-height:.95;margin-bottom:20px}
+.about h2 span{color:var(--yellow)}
+.about p{color:var(--muted);line-height:1.9;margin-bottom:25px}
+.special{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.special-plate{height:400px;display:grid;place-items:center;position:relative;background:radial-gradient(circle,#3a2614,#11100f 65%);border-radius:50%}
+.special-plate .big{font-size:190px;animation:bob 2.7s infinite;transition:.6s}
+.special-plate:hover .big{transform:scale(1.25) rotate(18deg)}
+.fly{position:absolute;font-size:45px;opacity:0;transition:.6s}
+.special-plate:hover .fly{opacity:1}
+.fly.a{top:5%;left:15%;transform:translate(-40px,-40px)}.fly.b{right:5%;top:20%;transform:translate(40px,-40px)}.fly.c{bottom:8%;left:20%;transform:translate(-30px,40px)}
+.special-plate:hover .fly.a,.special-plate:hover .fly.b,.special-plate:hover .fly.c{transform:translate(0,0) rotate(25deg)}
+.special h2{font-size:clamp(45px,6vw,75px);line-height:.95}.special h2 span{color:var(--red)}
+.special p{color:var(--muted);line-height:1.8;margin:20px 0}
+.testimonials{background:#181614;overflow:hidden}
+.testimonial-window{max-width:800px;margin:auto;overflow:hidden}
+.testimonial-track{display:flex;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.quote{min-width:100%;text-align:center;padding:40px 30px}
+.quote .stars{color:var(--yellow);font-size:25px;letter-spacing:5px}
+.quote p{font-size:clamp(19px,3vw,27px);line-height:1.5;margin:20px 0}
+.quote strong{color:var(--yellow)}
+.dots{text-align:center;margin-top:10px}.dots button{width:10px;height:10px;border:0;border-radius:50%;background:#655e53;margin:5px}.dots button.active{background:var(--yellow);transform:scale(1.5)}
+footer{padding:60px 7% 25px;text-align:center}
+footer .logo{justify-content:center;font-size:35px}
+footer p{color:var(--muted);margin:18px 0}
+.socials{display:flex;justify-content:center;gap:15px;margin:25px}
+.socials a{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--panel);color:var(--yellow);font-weight:900;transition:.5s;animation:bob 3s infinite}
+.socials a:hover{background:var(--red);color:white;transform:translateY(-8px) rotate(20deg) scale(1.2)}
+.copyright{font-size:11px;border-top:1px solid #ffffff18;padding-top:22px}
+.toast{position:fixed;right:25px;bottom:25px;background:var(--yellow);color:#111;font-weight:900;padding:17px 24px;border-radius:8px;z-index:50;transform:translateX(160%);transition:.6s;box-shadow:0 10px 30px #0008}
+.toast.show{transform:translateX(0);animation:toastPop .5s}
+.reveal{opacity:0;transform:translateY(55px) scale(.96);transition:opacity .8s,transform .8s}
+.reveal.visible{opacity:1;transform:translateY(0) scale(1)}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -15px}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-10deg)}50%{transform:translateY(-25px) rotate(15deg)}}
+@keyframes foodFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-10px) rotate(3deg)}}
+@keyframes pulse{0%,100%{box-shadow:5px 5px 0 var(--yellow),0 0 0 0 #e6394644}50%{box-shadow:5px 5px 0 var(--yellow),0 0 0 12px #e6394600}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes drip{to{height:85px}}
+@keyframes priceBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes toastPop{50%{transform:translateX(-10px) scale(1.05)}}
+@media(max-width:850px){.hero{grid-template-columns:1fr;text-align:center}.hero-copy{margin-left:auto;margin-right:auto}.hero-art{height:460px}.menu-grid{grid-template-columns:repeat(2,1fr)}.about,.special{grid-template-columns:1fr}.about-art{order:2}.navlinks{gap:13px}.navlinks a{font-size:10px}}
+@media(max-width:560px){section{padding:75px 6%}.nav{padding:0 5%;height:68px}.logo{font-size:21px}.navlinks{display:none}.hero{padding-top:55px}.hero h1{font-size:65px}.hero-art{height:390px;transform:scale(.85)}.burger-stack{transform:scale(.9)}.menu-grid{grid-template-columns:1fr}.food-visual{height:150px}.about-art{height:300px}.special-plate{height:300px}.special-plate .big{font-size:140px}.marquee{font-size:20px}.toast{right:12px;bottom:12px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="logo" href="#home">🍔 BURGER <span>BLAST</span></a>
+  <nav class="navlinks"><a href="#home">HOME</a><a href="#menu">MENU</a><a href="#about">OUR STORY</a><a href="#reviews">REVIEWS</a></nav>
+  <button class="cart" aria-label="Shopping cart">CART <b id="cartCount">0</b></button>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-copy-wrap reveal">
+    <div class="eyebrow">🔥 THE BIG FLAVOUR ENERGY</div>
+    <h1>TASTE THE <span>BLAST.</span></h1>
+    <p class="hero-copy">Big bites. Bold flavours. Zero boring burgers. Meet your new obsession, stacked fresh and served hot.</p>
+    <a class="btn" href="#menu">ORDER NOW ↗</a>
+  </div>
+  <div class="hero-art reveal">
+    <span class="floaty f1">🍅</span><span class="floaty f2">🧀</span><span class="floaty f3">🥬</span><span class="floaty f4">🌶️</span>
+    <div class="burger-stack" id="heroBurger" aria-label="Animated layered burger">
+      <div class="layer bun-top"></div><div class="layer cheese"></div><div class="layer patty"></div><div class="layer tomato"></div><div class="layer lettuce"></div><div class="layer bun-bottom"></div>
+      <span class="ingredient-label label1">TOP BUN</span><span class="ingredient-label label2">MELTY CHEESE</span><span class="ingredient-label label3">SMASHED PATTY</span><span class="ingredient-label label4">FRESH TOMATO</span><span class="ingredient-label label5">CRUNCHY LETTUCE</span><span class="ingredient-label label6">BOTTOM BUN</span>
+    </div>
+    <button class="break-btn" id="breakBtn">💥 BREAK THE BURGER</button>
+  </div>
+</section>
+
+<div class="marquee"><div>FRESH ✦ JUICY ✦ CHEESY ✦ CRISPY ✦ FRESH ✦ JUICY ✦ CHEESY ✦ CRISPY ✦ FRESH ✦ JUICY ✦ CHEESY ✦ CRISPY ✦ </div></div>
+
+<section id="menu">
+  <div class="section-head reveal"><div class="eyebrow">THE LINE-UP</div><h2>MEET THE <span>HEAVY HITTERS</span></h2><p>Six legends. One delicious decision.</p></div>
+  <div class="menu-grid">
+    <article class="food-card reveal"><div class="food-visual">🍔</div><h3>BLAST CLASSIC</h3><p>Juicy smashed patty, cheddar, pickles and our signature sauce.</p><div class="card-bottom"><span class="price">₹199</span><button class="add">ADD TO CART +</button></div></article>
+    <article class="food-card reveal"><div class="food-visual">🍔</div><h3>FIRE CRACKER</h3><p>Hot chilli crunch, pepper jack and a fiery house sauce.</p><div class="card-bottom"><span class="price">₹229</span><button class="add">ADD TO CART +</button></div></article>
+    <article class="food-card reveal"><div class="food-visual">🍔</div><h3>DOUBLE TROUBLE</h3><p>Two stacked patties, double cheese, maximum happiness.</p><div class="card-bottom"><span class="price">₹279</span><button class="add">ADD TO CART +</button></div></article>
+    <article class="food-card reveal"><div class="food-visual">🍔</div><h3>CRUNCH MONSTER</h3><p>Crispy golden crunch, cool slaw and smoky mayo.</p><div class="card-bottom"><span class="price">₹219</span><button class="add">ADD TO CART +</button></div></article>
+    <article class="food-card reveal"><div class="food-visual">🍔</div><h3>GREEN MACHINE</h3><p>Grilled veggie stack, fresh greens and herby blast sauce.</p><div class="card-bottom"><span class="price">₹189</span><button class="add">ADD TO CART +</button></div></article>
+    <article class="food-card reveal"><div class="food-visual">🍔</div><h3>BBQ BEAST</h3><p>Smoky BBQ glaze, caramelised onions and melted cheddar.</p><div class="card-bottom"><span class="price">₹249</span><button class="add">ADD TO CART +</button></div></article>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="about-art reveal"><span>🍔</span></div>
+  <div class="reveal"><div class="eyebrow">NOT JUST A BURGER JOINT</div><h2>BUILT FOR <span>BIG</span> CRAVINGS.</h2><p>We believe a burger should be an experience: fresh ingredients, fearless flavour and a little bit of delicious chaos. Every stack is made to order, because good things deserve a little extra love.</p><a class="btn" href="#menu">FIND YOUR FAVOURITE ↗</a></div>
+</section>
+
+<section class="special">
+  <div class="reveal"><div class="eyebrow">THE ONE. THE ONLY.</div><h2>CHEF'S <span>BLAST</span> SPECIAL.</h2><p>Our signature tower of flavour: a perfectly seared patty, molten cheese, crisp greens and a secret sauce that brings the whole party together. Hover over the burger and watch the flavour fly.</p><a class="btn" href="#menu">GET THE SPECIAL ↗</a></div>
+  <div class="special-plate reveal"><span class="fly a">🧀</span><span class="fly b">🍅</span><span class="fly c">🥬</span><span class="big">🍔</span></div>
+</section>
+
+<section class="testimonials" id="reviews">
+  <div class="section-head reveal"><div class="eyebrow">THE PEOPLE HAVE SPOKEN</div><h2>LOVE AT <span>FIRST BITE</span></h2></div>
+  <div class="testimonial-window reveal"><div class="testimonial-track" id="testimonialTrack">
+    <div class="quote"><div class="stars">★★★★★</div><p>“That first bite? Absolute fireworks. The <strong>Fire Cracker</strong> is my new weekend ritual.”</p><strong>— AARAV, BURGER FAN</strong></div>
+    <div class="quote"><div class="stars">★★★★★</div><p>“Big portions, bold flavours and the best cheese pull. This place seriously <strong>gets burgers</strong>.”</p><strong>— MEERA, FOOD LOVER</strong></div>
+    <div class="quote"><div class="stars">★★★★★</div><p>“The Double Trouble lives up to its name. I came for one and immediately ordered <strong>another</strong>.”</p><strong>— KABIR, REGULAR</strong></div>
+  </div></div>
+  <div class="dots" id="dots"><button class="active" aria-label="Review 1"></button><button aria-label="Review 2"></button><button aria-label="Review 3"></button></div>
+</section>
+</main>
+
+<footer>
+  <a class="logo" href="#home">🍔 BURGER <span>BLAST</span></a>
+  <p>Big flavour. Bigger energy. Catch you at the next bite.</p>
+  <div class="socials"><a href="#home" aria-label="Instagram">ig</a><a href="#home" aria-label="Facebook">f</a><a href="#home" aria-label="TikTok">♪</a></div>
+  <div class="copyright">© 2026 BURGER BLAST. MADE WITH EXTRA CHEESE 🧀</div>
+</footer>
+<div class="toast" id="toast">🔥 Added to Cart!</div>
+
+<script>
+const burger=document.getElementById('heroBurger');
+let manualTimer;
+function breakBurger(){burger.classList.add('explode');clearTimeout(manualTimer);manualTimer=setTimeout(()=>burger.classList.remove('explode'),2200)}
+document.getElementById('breakBtn').addEventListener('click',breakBurger);
+burger.addEventListener('mouseenter',()=>burger.classList.add('explode'));
+burger.addEventListener('mouseleave',()=>burger.classList.remove('explode'));
+// Automatic break-apart cycle: 2 seconds apart, every 4 seconds.
+setInterval(()=>{burger.classList.add('explode');setTimeout(()=>burger.classList.remove('explode'),2000)},4000);
+
+let count=0;
+const countEl=document.getElementById('cartCount'),toast=document.getElementById('toast');
+document.querySelectorAll('.add').forEach(button=>button.addEventListener('click',()=>{
+  count++;countEl.textContent=count;
+  button.animate([{transform:'scale(1)'},{transform:'scale(1.2) rotate(-5deg)'},{transform:'scale(1)'}],{duration:450});
+  countEl.animate([{transform:'scale(1)'},{transform:'scale(1.7)'},{transform:'scale(1)'}],{duration:450});
+  toast.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>toast.classList.remove('show'),1900);
+}));
+
+// Reveal sections as they enter the viewport.
+const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.13});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// Auto-advancing testimonials.
+const track=document.getElementById('testimonialTrack'),dots=[...document.querySelectorAll('#dots button')];
+let slide=0;
+function showSlide(n){slide=n;track.style.transform=`translateX(-${slide*100}%)`;dots.forEach((d,i)=>d.classList.toggle('active',i===slide))}
+dots.forEach((d,i)=>d.addEventListener('click',()=>showSlide(i)));
+setInterval(()=>showSlide((slide+1)%3),4200);
+
+// Subtle pointer parallax on the hero burger.
+document.querySelector('.hero-art').addEventListener('mousemove',e=>{
+  if(burger.classList.contains('explode'))return;
+  const r=e.currentTarget.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  burger.style.marginLeft=`${x*18}px`;burger.style.marginTop=`${y*12}px`;
+});
+document.querySelector('.hero-art').addEventListener('mouseleave',()=>{burger.style.margin='0'});
+</script>
+</body>
+</html>
